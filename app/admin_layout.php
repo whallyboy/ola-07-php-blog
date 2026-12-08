@@ -21,7 +21,10 @@ function admin_header(string $title = 'Admin'): void
         <a href="<?= e(url('admin/posts/index.php')) ?>">Posts</a>
         <a href="<?= e(url('admin/categories/index.php')) ?>">Categories</a>
         <a href="<?= e(url()) ?>" target="_blank">View site</a>
-        <a href="<?= e(url('admin/logout.php')) ?>">Logout</a>
+        <form method="post" action="<?= e(url('admin/logout.php')) ?>">
+            <?= csrf_field() ?>
+            <button type="submit">Logout</button>
+        </form>
     </nav>
 </aside>
 <main class="admin-main">
